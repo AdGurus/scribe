@@ -83,6 +83,7 @@ All settings live in `.env` (see [`.env.example`](.env.example)). After editing,
 | `LANGUAGE_CODE` | *(empty = auto-detect)* | ISO code, e.g. `en`, `el`, `de` |
 | `SECONDARY_LANGUAGE_CODES` | *(empty)* | Extra languages you mix in, e.g. `en` (only used when `LANGUAGE_CODE` is set) |
 | `NUMBERS_FORMAT` | `digits` | `digits` ("42") · `words` ("forty-two") |
+| `REMOVE_FILLER_WORDS` | `true` | Omits hesitation sounds (e.g. "um", "uh") and false starts on Scribe v3 and v2. Set to `false` for verbatim dictation. |
 | `APPEND_SPACE` | `true` | Adds a space after each dictation so consecutive ones read naturally |
 | `RESTORE_CLIPBOARD` | `true` | Puts your previous clipboard back after pasting |
 | `SOUNDS` | `true` | Audio feedback |
@@ -180,7 +181,7 @@ Then remove it from *System Settings → General → Login Items*.
 ## Roadmap ideas
 
 - [ ] Streaming with Scribe v3 Live (text ready the moment you release the key)
-- [ ] Optional LLM cleanup pass (filler words, punctuation, tone per app)
+- [ ] Optional LLM cleanup pass (punctuation, tone per app)
 - [ ] Remember the language choice across restarts
 
 ## License

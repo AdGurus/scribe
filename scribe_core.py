@@ -56,6 +56,7 @@ MODE = env_str("MODE", "hold").lower()  # hold | toggle
 LANGUAGE_CODE = env_str("LANGUAGE_CODE") or None
 SECONDARY_LANGUAGE_CODES = env_list("SECONDARY_LANGUAGE_CODES")
 NUMBERS_FORMAT = env_str("NUMBERS_FORMAT", "digits") or None  # digits | words
+REMOVE_FILLER_WORDS = env_bool("REMOVE_FILLER_WORDS", True)
 APPEND_SPACE = env_bool("APPEND_SPACE", True)
 RESTORE_CLIPBOARD = env_bool("RESTORE_CLIPBOARD", True)
 SOUNDS = env_bool("SOUNDS", True)
@@ -245,6 +246,8 @@ class Scribe:
         ]
         if self.language_code:
             data.append(("language_code", self.language_code))
+        if REMOVE_FILLER_WORDS and MODEL_ID in {"scribe_v3", "scribe_v2", "scribe_v2_medical"}:
+            data.append(("no_verbatim", "true"))
         if MODEL_ID.startswith("scribe_v3"):
             if self.language_code:
                 data += [("secondary_language_codes", c) for c in self.secondary]
